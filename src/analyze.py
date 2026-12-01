@@ -330,8 +330,10 @@ def main():
         f"{worst_channel['conversion_rate_pct']}% conversion; "
         f"{best_channel['channel']} converts at "
         f"{best_channel['conversion_rate_pct']}%. Same spend, more buyers.",
-        "3. **Fix mobile checkout.** Mobile is most of the traffic and "
-        "the worst converter of the three devices. One-page checkout, "
+        "3. **Fix mobile checkout.** Mobile is most of the traffic "
+        f"({devs[0]['share_pct']}% of sessions) but converts at only "
+        f"{devs[0]['conversion_rate_pct']}% against Desktop's "
+        f"{devs[1]['conversion_rate_pct']}%. One-page checkout, "
         "JazzCash/Easypaisa/COD upfront, and no forced account creation.",
         "",
         "> Every number in this report is recomputed from "

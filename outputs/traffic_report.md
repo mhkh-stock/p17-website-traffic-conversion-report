@@ -75,6 +75,6 @@ Weekend days (Fri–Sun) average 1,209.9 sessions a day vs 1,019.3 on weekdays (
 
 1. **Fix the view → cart leak first.** At 12.07%, the product page is where buyers are lost. Better photos, clearer prices and delivery info, and a visible add-to-cart button above the fold — before spending one more rupee on ads.
 2. **Move budget from Social to Paid Search and Email.** Social brings 40,544 sessions at 1.13% conversion; Paid Search converts at 3.0%. Same spend, more buyers.
-3. **Fix mobile checkout.** Mobile is most of the traffic and the worst converter of the three devices. One-page checkout, JazzCash/Easypaisa/COD upfront, and no forced account creation.
+3. **Fix mobile checkout.** Mobile is most of the traffic (69.1% of sessions) but converts at only 2.03% against Desktop's 2.81%. One-page checkout, JazzCash/Easypaisa/COD upfront, and no forced account creation.
 
 > Every number in this report is recomputed from `data/raw/daily_traffic_SAMPLE.csv` (+ the landing-page and device splits) by `src/analyze.py` — nothing is typed by hand. Run `python3 src/checks.py` to re-verify.

@@ -49,7 +49,7 @@ answer.
 | `src/build_workbook.py` | Builds the workbook: 9 sheets, live formulas |
 | `src/build_report.py` | Builds the 2-page PDF + chart from `outputs/summary.json` |
 | `src/checks.py` | Data-quality + reconciliation checks as code — 140 checks, all passing |
-| `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.6.3` (Python 3.12) |
+| `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.8.4` (Python 3.12) |
 
 ## How it fits together
 
@@ -95,9 +95,10 @@ GA4 export (client's file, same columns) ──▶ src/analyze.py ──▶ summ
 2. **Move budget from Social to Paid Search and Email.** Social brings
    40,544 sessions at 1.13% conversion; Paid Search converts at 3.00%
    and Email at 2.95%. Same spend, more buyers.
-3. **Fix mobile checkout.** Mobile is most of the traffic and the
-   worst converter of the three devices. One-page checkout,
-   JazzCash / Easypaisa / COD upfront, no forced account creation.
+3. **Fix mobile checkout.** Mobile is most of the traffic (69.1% of
+   sessions) but converts at only 2.03% against Desktop's 2.81%.
+   One-page checkout, JazzCash / Easypaisa / COD upfront, no forced
+   account creation.
 
 ## Same logic, three ways — and they must agree
 
@@ -113,6 +114,7 @@ error values.
 ## Reproduce it (2 minutes)
 
 ```bash
+pip install -r requirements.txt   # first time only
 python3 src/generate_data.py   # rebuild the SAMPLE files (seed 20261113)
 python3 src/analyze.py         # summary.json + traffic_report.md
 python3 src/build_sqlite.py    # data/processed/traffic.db

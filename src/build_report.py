@@ -191,8 +191,10 @@ recs = [
     f"{WORST_CH['conversion_rate_pct']}% conversion; "
     f"{BEST_CH['channel']} converts at "
     f"{BEST_CH['conversion_rate_pct']}%. Same spend, more buyers.",
-    "3. <b>Fix mobile checkout.</b> Mobile is most of the traffic "
-    "and the worst converter of the three devices. One-page checkout, "
+    f"3. <b>Fix mobile checkout.</b> Mobile is most of the traffic "
+    f"({MOBILE['share_pct']}% of sessions) but converts at only "
+    f"{MOBILE['conversion_rate_pct']}% against Desktop's "
+    f"{DESKTOP['conversion_rate_pct']}%. One-page checkout, "
     "JazzCash / Easypaisa / COD upfront, no forced account creation.",
 ]
 for r in recs:
