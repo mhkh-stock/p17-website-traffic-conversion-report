@@ -29,5 +29,5 @@ GA4 export, not from order placement.
 202,793 sessions over 6 months, PKR 12,910,349 revenue, 2.21%
 overall conversion, Paid Search converting best at 3.00% against
 Social's 1.13%, the view → cart leak found at 12.07%, mobile at
-69.1% of sessions converting worse than desktop, 140 automated
+69.1% of sessions converting worse than desktop, 142 automated
 checks passing, and a 2-page PDF the buyer sees before ordering.

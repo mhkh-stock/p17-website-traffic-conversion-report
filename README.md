@@ -48,7 +48,7 @@ answer.
 | `src/build_sqlite.py` | Loads the three files into SQLite |
 | `src/build_workbook.py` | Builds the workbook: 9 sheets, live formulas |
 | `src/build_report.py` | Builds the 2-page PDF + chart from `outputs/summary.json` |
-| `src/checks.py` | Data-quality + reconciliation checks as code — 140 checks, all passing |
+| `src/checks.py` | Data-quality + reconciliation checks as code — 142 checks, all passing |
 | `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.8.4` (Python 3.12) |
 
 ## How it fits together
@@ -64,7 +64,7 @@ GA4 export (client's file, same columns) ──▶ src/analyze.py ──▶ summ
                                                  │              (9 sheets, live formulas)
                                                  ▼
                                        src/build_report.py ──▶ traffic_report.pdf (2 pages)
-                                                 ▲ src/checks.py verifies all of it (140 checks)
+                                                 ▲ src/checks.py verifies all of it (142 checks)
 ```
 
 ## Headline numbers (SAMPLE — CityStore.pk, 6 months)
@@ -83,7 +83,8 @@ GA4 export (client's file, same columns) ──▶ src/analyze.py ──▶ summ
   (PKR 2,010,379); revenue grew **+14.64% from May to October**
 - **Mobile is 69.1% of sessions but converts at 2.03%** against
   Desktop's 2.81% — if mobile converted like desktop, the same
-  traffic would be worth roughly **PKR 3,658,444 more**
+  traffic would be worth roughly **PKR 3,136,682 more**
+  (1,087 extra purchases at the PKR 2,885 average order value)
 - **Weekends carry the store:** Fri–Sun average 1,209.9 sessions a day
   vs 1,019.3 on weekdays (**+18.7%**)
 
@@ -120,7 +121,7 @@ python3 src/analyze.py         # summary.json + traffic_report.md
 python3 src/build_sqlite.py    # data/processed/traffic.db
 python3 src/build_workbook.py  # outputs/website_traffic_report_SAMPLE.xlsx
 python3 src/build_report.py    # outputs/traffic_report.pdf (2 pages)
-python3 src/checks.py          # 140 checks — expect all passing
+python3 src/checks.py          # 142 checks — expect all passing
 ```
 
 On a real client file, replace the three CSVs with the GA4 export

@@ -239,6 +239,17 @@ check("JSON purchases match recompute", s["total_purchases"] == tot_p)
 check("JSON revenue match recompute", s["total_revenue_pkr"] == tot_r)
 check("JSON CR = 2.21%", s["overall_conversion_rate_pct"] == 2.21)
 check("JSON AOV = 2,885", s["avg_order_value_pkr"] == 2885)
+mob_s = sum(r["sessions"] for r in devices if r["device"] == "Mobile")
+mob_p = sum(r["purchases"] for r in devices if r["device"] == "Mobile")
+desk_s = sum(r["sessions"] for r in devices if r["device"] == "Desktop")
+desk_p = sum(r["purchases"] for r in devices if r["device"] == "Desktop")
+check("JSON mobile extra purchases = 1,087",
+      s["mobile_extra_purchases"] == round(mob_s * desk_p / desk_s - mob_p),
+      str(s.get("mobile_extra_purchases")))
+check("JSON mobile uplift = 3,136,682 (extra purchases x AOV, exact)",
+      s["mobile_uplift_pkr"] == round(
+          (mob_s * desk_p / desk_s - mob_p) * tot_r / tot_p),
+      str(s.get("mobile_uplift_pkr")))
 check("JSON funnel matches recompute", s["funnel"] == funnel, str(s["funnel"]))
 check("JSON best month = 2026-10",
       s["best_month"] == {"month": "2026-10", "revenue_pkr": 2327060,

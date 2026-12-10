@@ -65,7 +65,7 @@ Revenue grew **14.64% from May to October** (PKR 2,029,953 → PKR 2,327,060). B
 | Desktop | 51,423 | 25.36% | 1,443 | 2.81% | 4,728,818 |
 | Tablet | 11,240 | 5.54% | 187 | 1.66% | 479,846 |
 
-Mobile is 69.1% of sessions but converts at 2.03% against Desktop's 2.81% — a mobile checkout that converted like desktop would be worth roughly PKR 3,658,444 more revenue on the same traffic.
+Mobile is 69.1% of sessions but converts at 2.03% against Desktop's 2.81% — a mobile checkout that converted like desktop would be worth roughly PKR 3,136,682 more revenue on the same traffic (1,087 extra purchases at the PKR 2,885 average order value).
 
 ## 6. Weekend vs weekday
 

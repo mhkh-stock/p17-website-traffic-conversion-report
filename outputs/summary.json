@@ -251,6 +251,8 @@
       "conversion_rate_pct": 1.66
     }
   ],
+  "mobile_extra_purchases": 1087,
+  "mobile_uplift_pkr": 3136682,
   "weekend": {
     "days": 80,
     "sessions": 96789,

@@ -175,8 +175,9 @@ story.append(Paragraph(
     f"{MOBILE['conversion_rate_pct']}% against Desktop's "
     f"{DESKTOP['conversion_rate_pct']}%. If mobile converted like "
     f"desktop, the same traffic would be worth roughly "
-    f"PKR {round(MOBILE['sessions'] * DESKTOP['conversion_rate_pct'] / 100 * AOV) - MOBILE['revenue_pkr']:,} "
-    "more revenue.",
+    f"PKR {s['mobile_uplift_pkr']:,} more revenue "
+    f"({s['mobile_extra_purchases']:,} extra purchases at the "
+    f"PKR {AOV:,} average order value).",
     styles["Normal"]))
 story.append(Spacer(1, 0.4 * cm))
 story.append(Paragraph("<b>3 recommendations</b>", styles["Heading2"]))

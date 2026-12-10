@@ -124,6 +124,21 @@ def main():
             "conversion_rate_pct": round(100.0 * p / s, 2),
         })
 
+    # --- mobile uplift: what mobile would earn at desktop's rate ---
+    # Extra purchases ONLY, valued at the store-wide AOV, both inputs
+    # exact and unrounded. The old formula used the ROUNDED desktop
+    # rate (2.81%) and AOV (2,885) and re-valued ALL mobile revenue
+    # at the overall AOV — that overstated the uplift by ~PKR 0.5m
+    # (3,658,444 vs the true 3,136,682), because it also re-priced
+    # the 2,845 purchases mobile already makes.
+    mob, desk = devs[0], devs[1]
+    mobile_extra_purchases = round(
+        mob["sessions"] * desk["purchases"] / desk["sessions"]
+        - mob["purchases"])
+    mobile_uplift_pkr = round(
+        (mob["sessions"] * desk["purchases"] / desk["sessions"]
+         - mob["purchases"]) * tot_revenue / tot_purchases)
+
     # --- weekend vs weekday (Fri–Sun = weekend) ---
     daypart = {}
     for label, pred in [("weekend", lambda d: d.weekday() >= 4),
@@ -173,6 +188,8 @@ def main():
         "worst_landing_page": worst_page["landing_page"],
         "worst_landing_page_cr_pct": worst_page["conversion_rate_pct"],
         "devices": devs,
+        "mobile_extra_purchases": mobile_extra_purchases,
+        "mobile_uplift_pkr": mobile_uplift_pkr,
         "weekend": daypart["weekend"],
         "weekday": daypart["weekday"],
         "weekend_lift_pct": weekend_lift,
@@ -306,8 +323,9 @@ def main():
         f"{devs[0]['conversion_rate_pct']}% against Desktop's "
         f"{devs[1]['conversion_rate_pct']}% — a mobile checkout that "
         "converted like desktop would be worth roughly "
-        f"PKR {round(devs[0]['sessions'] * devs[1]['conversion_rate_pct'] / 100 * aov) - devs[0]['revenue_pkr']:,} "
-        "more revenue on the same traffic.",
+        f"PKR {mobile_uplift_pkr:,} more revenue on the same traffic "
+        f"({mobile_extra_purchases:,} extra purchases at the "
+        f"PKR {aov:,} average order value).",
         "",
         "## 6. Weekend vs weekday",
         "",
