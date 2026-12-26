@@ -121,7 +121,8 @@ python3 src/analyze.py         # summary.json + traffic_report.md
 python3 src/build_sqlite.py    # data/processed/traffic.db
 python3 src/build_workbook.py  # outputs/website_traffic_report_SAMPLE.xlsx
 python3 src/build_report.py    # outputs/traffic_report.pdf (2 pages)
-python3 src/checks.py          # 142 checks — expect all passing
+soffice --headless --calc --convert-to xlsx --outdir outputs/.recalc outputs/website_traffic_report_SAMPLE.xlsx  # recalc copy for 23 value checks (needs LibreOffice)
+python3 src/checks.py          # 142 checks — expect all passing (119 without the recalc step)
 ```
 
 On a real client file, replace the three CSVs with the GA4 export
